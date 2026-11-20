@@ -5,10 +5,16 @@ on:
 
 jobs:
   test-macos:
-    runs-on: macos-15
+    runs-on: xcode-27
 
     steps:
       - uses: actions/checkout@v4
+
+      - name: Select the latest Xcode
+        run: sudo xcode-select --switch /Applications/Xcode_27.2.app
+
+      - name: Show the Swift version
+        run: swift --version
 
       - name: Run tests
         run: swift test
