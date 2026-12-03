@@ -272,18 +272,18 @@ I created this library for my own Indie apps (download & rate them to show your 
   </tr>
   <tr>
     <td>
-      <a href="https://apps.apple.com/app/apple-store/id6480134993?pt=549314&ct=github.com&mt=8">
-        <img src="https://raw.githubusercontent.com/FlineDev/HandySwiftUI/main/Images/Apps/FreelanceKit.webp" width="64" />
+      <a href="https://apps.apple.com/app/apple-store/id6759965691?pt=549314&ct=github.com&mt=8">
+        <img src="https://raw.githubusercontent.com/FlineDev/HandySwiftUI/main/Images/Apps/ImmersiveTokyo.webp" width="64" />
       </a>
     </td>
     <td>
-      <a href="https://apps.apple.com/app/apple-store/id6480134993?pt=549314&ct=github.com&mt=8">
-        <strong>FreelanceKit: Project Time Tracking</strong>
+      <a href="https://apps.apple.com/app/apple-store/id6759965691?pt=549314&ct=github.com&mt=8">
+        <strong>Immersive Tokyo: Japan in 3D, Street by Street</strong>
       </a>
       <br />
-      Simple & affordable time tracking with a native experience for all devices. iCloud sync & CSV export included.
+      Walk the streets of four Tokyo districts in 180° 3D video. Look around, choose where to go next & learn what you see.
     </td>
-    <td>iPhone, iPad, Mac, Vision</td>
+    <td>Vision</td>
   </tr>
   <tr>
     <td>
