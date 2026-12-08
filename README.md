@@ -242,21 +242,6 @@ I created this library for my own Indie apps (download & rate them to show your 
   </tr>
   <tr>
     <td>
-      <a href="https://apps.apple.com/app/apple-store/id6502914189?pt=549314&ct=github.com&mt=8">
-        <img src="https://raw.githubusercontent.com/FlineDev/HandySwiftUI/main/Images/Apps/FreemiumKit.webp" width="64" />
-      </a>
-    </td>
-    <td>
-      <a href="https://apps.apple.com/app/apple-store/id6502914189?pt=549314&ct=github.com&mt=8">
-        <strong>FreemiumKit: In-App Purchases for Indies</strong>
-      </a>
-      <br />
-      Simple In-App Purchases and Subscriptions: Automation, Paywalls, A/B Testing, Live Notifications, PPP, and more.
-    </td>
-    <td>iPhone, iPad, Mac, Vision</td>
-  </tr>
-  <tr>
-    <td>
       <a href="https://apps.apple.com/app/apple-store/id6587583340?pt=549314&ct=github.com&mt=8">
         <img src="https://raw.githubusercontent.com/FlineDev/HandySwiftUI/main/Images/Apps/PleydiaOrganizer.webp" width="64" />
       </a>
