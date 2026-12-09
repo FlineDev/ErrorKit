@@ -23,8 +23,9 @@ struct CatchingIsolationTests {
       func fetch() async throws -> Int { 2 }
 
       func refresh() async throws {
-         self.total = try await LoadError.catch(isolation: #isolation) {
-            try await self.fetch() + self.total
+         self.total = try await LoadError.catch {
+            MainActor.assertIsolated()
+            return try await self.fetch() + self.total
          }
       }
    }
@@ -33,8 +34,9 @@ struct CatchingIsolationTests {
       var count = 1
 
       func increment() async throws -> Int {
-         try await LoadError.catch(isolation: #isolation) {
+         try await LoadError.catch {
             try await Task.sleep(for: .zero)
+            self.assertIsolated()
             self.count += 1
             return self.count
          }
@@ -59,7 +61,7 @@ struct CatchingIsolationTests {
    @MainActor
    func nonSendableCapturesStillWork() async throws {
       let counter = Counter()
-      let result = try await LoadError.catch(isolation: #isolation) {
+      let result = try await LoadError.catch {
          try await Task.sleep(for: .zero)
          counter.value += 1
          return counter.value
@@ -75,7 +77,7 @@ struct CatchingIsolationTests {
       }
       let expectedError = Underlying(code: 42)
       do {
-         _ = try await LoadError.catch(isolation: #isolation) { () async throws -> Int in
+         _ = try await LoadError.catch { () async throws -> Int in
             throw expectedError
          }
          Issue.record("Expected the underlying error to be wrapped.")
@@ -95,7 +97,7 @@ struct CatchingIsolationTests {
       let expectedError = Underlying(code: 43)
       let wrappedError = LoadError.caught(expectedError)
       do {
-         _ = try await LoadError.catch(isolation: #isolation) { () async throws -> Int in
+         _ = try await LoadError.catch { () async throws -> Int in
             throw wrappedError
          }
          Issue.record("Expected the already wrapped error to be thrown.")
