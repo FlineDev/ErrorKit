@@ -161,6 +161,10 @@ public enum ErrorKit {
    ///    - error: The error to describe, potentially containing nested errors
    ///    - indent: The indentation of the surrounding text when you embed the chain in an already indented message.
    /// - Returns: A formatted string showing the complete error hierarchy with indentation
+   ///
+   /// Disfavored so that an unapplied reference like `ErrorKit.errorChainDescription` keeps resolving to
+   /// ``errorChainDescription(for:)`` instead of becoming ambiguous.
+   @_disfavoredOverload
    public static func errorChainDescription(for error: Error, indent: String) -> String {
       let description = Self.chainDescription(for: error, indent: "", enclosingType: type(of: error))
       guard indent.isEmpty == false else { return description }

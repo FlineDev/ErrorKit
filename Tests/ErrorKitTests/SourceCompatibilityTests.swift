@@ -29,4 +29,18 @@ struct SourceCompatibilityTests {
             """
       )
    }
+
+   @Test
+   func errorChainFormatterUnappliedReferences() {
+      let expected = """
+         ProbeFailure [Struct]
+         └─ userFriendlyMessage: "Operation failed."
+         """
+      let untyped = ErrorKit.errorChainDescription
+      let typed: (Error) -> String = ErrorKit.errorChainDescription
+      let mapped = [ProbeFailure()].map(ErrorKit.errorChainDescription)
+      #expect(untyped(ProbeFailure()) == expected)
+      #expect(typed(ProbeFailure()) == expected)
+      #expect(mapped == [expected])
+   }
 }
