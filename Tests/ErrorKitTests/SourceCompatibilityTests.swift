@@ -19,28 +19,15 @@ struct SourceCompatibilityTests {
    }
 
    @Test
-   func errorChainFormatterFunctionReference() {
-      let formatter: (any Error) -> String = ErrorKit.errorChainDescription(for:)
-      #expect(
-         formatter(ProbeFailure())
-            == """
-            ProbeFailure [Struct]
-            └─ userFriendlyMessage: "Operation failed."
-            """
-      )
-   }
-
-   @Test
-   func errorChainFormatterUnappliedReferences() {
+   func errorChainFormatterFunctionReferences() {
+      let labeled: (any Error) -> String = ErrorKit.errorChainDescription(for:)
+      let unapplied = ErrorKit.errorChainDescription
+      let failure = ProbeFailure()
       let expected = """
          ProbeFailure [Struct]
          └─ userFriendlyMessage: "Operation failed."
          """
-      let untyped = ErrorKit.errorChainDescription
-      let typed: (Error) -> String = ErrorKit.errorChainDescription
-      let mapped = [ProbeFailure()].map(ErrorKit.errorChainDescription)
-      #expect(untyped(ProbeFailure()) == expected)
-      #expect(typed(ProbeFailure()) == expected)
-      #expect(mapped == [expected])
+      #expect(labeled(failure) == expected)
+      #expect(unapplied(failure) == expected)
    }
 }

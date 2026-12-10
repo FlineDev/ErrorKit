@@ -210,6 +210,10 @@ Here's a practical adoption strategy:
 5. Add error chain debugging to improve error visibility
 6. Integrate log collection with your feedback system
 
+## Requirements
+
+ErrorKit requires Swift 6.2 or newer.
+
 ## Documentation
 
 For complete documentation visit:

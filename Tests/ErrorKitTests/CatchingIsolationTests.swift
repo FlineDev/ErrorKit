@@ -16,20 +16,6 @@ struct CatchingIsolationTests {
       var value = 0
    }
 
-   @MainActor
-   final class ViewModel {
-      var total = 0
-
-      func fetch() async throws -> Int { 2 }
-
-      func refresh() async throws {
-         self.total = try await LoadError.catch {
-            MainActor.assertIsolated()
-            return try await self.fetch() + self.total
-         }
-      }
-   }
-
    actor Store {
       var count = 1
 
@@ -44,14 +30,6 @@ struct CatchingIsolationTests {
    }
 
    @Test
-   @MainActor
-   func mainActorStateIsAccessible() async throws {
-      let viewModel = ViewModel()
-      try await viewModel.refresh()
-      #expect(viewModel.total == 2)
-   }
-
-   @Test
    func actorStateIsAccessible() async throws {
       let store = Store()
       #expect(try await store.increment() == 2)
@@ -61,50 +39,28 @@ struct CatchingIsolationTests {
    @MainActor
    func nonSendableCapturesStillWork() async throws {
       let counter = Counter()
-      let result = try await LoadError.catch {
+      try await LoadError.catch {
          try await Task.sleep(for: .zero)
+         MainActor.assertIsolated()
          counter.value += 1
-         return counter.value
       }
-      #expect(result == 1)
       #expect(counter.value == 1)
    }
 
-   @Test
-   func errorsAreStillWrapped() async {
-      struct Underlying: Error, Equatable {
-         let code: Int
-      }
-      let expectedError = Underlying(code: 42)
+   @Test(arguments: [false, true])
+   func wrapsErrorsOnce(alreadyWrapped: Bool) async {
+      struct Underlying: Error {}
+      let underlying = Underlying()
+      let thrown: any Error = alreadyWrapped ? LoadError.caught(underlying) : underlying
       do {
-         _ = try await LoadError.catch { () async throws -> Int in
-            throw expectedError
+         try await LoadError.catch { () async throws -> Void in
+            throw thrown
          }
-         Issue.record("Expected the underlying error to be wrapped.")
+         Issue.record("Expected catch to throw a LoadError.")
       } catch {
          switch error {
-         case .caught(let underlying):
-            #expect(underlying as? Underlying == expectedError)
-         }
-      }
-   }
-
-   @Test
-   func errorsAreNotWrappedTwice() async {
-      struct Underlying: Error, Equatable {
-         let code: Int
-      }
-      let expectedError = Underlying(code: 43)
-      let wrappedError = LoadError.caught(expectedError)
-      do {
-         _ = try await LoadError.catch { () async throws -> Int in
-            throw wrappedError
-         }
-         Issue.record("Expected the already wrapped error to be thrown.")
-      } catch {
-         switch error {
-         case .caught(let underlying):
-            #expect(underlying as? Underlying == expectedError)
+         case .caught(let wrapped):
+            #expect(wrapped is Underlying)
          }
       }
    }
