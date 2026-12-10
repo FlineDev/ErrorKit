@@ -174,10 +174,13 @@ extension Catching {
    /// }
    /// ```
    ///
+   /// The wrapper runs on the caller's actor (`nonisolated(nonsending)`), so the closure can access actor-isolated
+   /// state and capture non-Sendable values.
+   ///
    /// - Parameter operation: The async throwing operation to execute.
    /// - Returns: The value returned by the operation if successful.
    /// - Throws: An instance of `Self` with the original error wrapped in the `caught` case.
-   public static func `catch`<ReturnType>(
+   nonisolated(nonsending) public static func `catch`<ReturnType>(
       _ operation: () async throws -> ReturnType
    ) async throws(Self) -> ReturnType {
       do {

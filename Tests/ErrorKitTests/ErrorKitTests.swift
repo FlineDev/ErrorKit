@@ -1,7 +1,6 @@
+import ErrorKit
 import Foundation
 import Testing
-
-@testable import ErrorKit
 
 enum ErrorKitTests {
    struct SomeLocalizedError: LocalizedError {
@@ -86,6 +85,26 @@ enum ErrorKitTests {
    }
 
    enum ErrorChainDescription {
+      struct MultilineThrowable: Throwable {
+         let userFriendlyMessage: String
+      }
+
+      @Test(arguments: ["\n", "\r\n", "\r", "\u{000B}", "\u{000C}", "\u{0085}", "\u{2028}", "\u{2029}"])
+      static func newlineCharactersPreserveBytesAndIndent(separator: String) {
+         let leaf = MultilineThrowable(userFriendlyMessage: "First line\(separator)\(separator)Last line\(separator)")
+         let error = StateError.caught(OperationError.caught(DatabaseError.caught(leaf)))
+         let indent = "\t│ "
+         let expected = """
+            StateError
+            \(indent)└─ OperationError
+            \(indent)   └─ DatabaseError
+            \(indent)      └─ MultilineThrowable [Struct]
+            \(indent)         └─ userFriendlyMessage: "First line\(separator)\(indent)\(separator)\(indent)Last line\(separator)\(indent)"
+            """
+         let actual = ErrorKit.errorChainDescription(for: error, indent: indent)
+         #expect(actual.utf8.elementsEqual(expected.utf8))
+      }
+
       @Test
       static func localizedError() {
          #expect(
@@ -140,6 +159,7 @@ enum ErrorKitTests {
                └─ userFriendlyMessage: "The file App.sqlite could not be located. Please verify the file path and try again."
             """
          #expect(generatedErrorChainDescription == expectedErrorChainDescription)
+         #expect(ErrorKit.errorChainDescription(for: nestedError, indent: "") == expectedErrorChainDescription)
       }
 
       @Test
