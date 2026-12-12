@@ -2,4 +2,4 @@ version: 1
 builder:
   configs:
     - documentation_targets: [ErrorKit]
-      swift_version: 6.0
+      swift_version: 6.4
