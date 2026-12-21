@@ -7,6 +7,8 @@ Simplify bug reports with automatic log collection from Apple's unified logging 
    @PageImage(purpose: card, source: "UserFeedbackWithLogs")
 }
 
+> Important: The log collection APIs in this guide require macOS 13, iOS 16, or tvOS 16 or later on those platforms.
+
 ## Highlights
 
 When users encounter issues in your app, getting enough context to diagnose the problem is crucial. ErrorKit makes it simple to add diagnostic log collection to your app, providing valuable context for bug reports and support requests.

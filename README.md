@@ -212,7 +212,7 @@ Here's a practical adoption strategy:
 
 ## Requirements
 
-ErrorKit requires Swift 6.2 or newer.
+ErrorKit requires Swift 6.4 or newer. On macOS, the package supports macOS 12 and later. Log export and the `Duration` helpers require macOS 13 or later.
 
 ## Documentation
 
