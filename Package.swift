@@ -7,8 +7,9 @@ let package = Package(
    platforms: [.macOS(.v12), .iOS(.v15), .tvOS(.v15), .watchOS(.v9), .macCatalyst(.v15)],
    products: [.library(name: "ErrorKit", targets: ["ErrorKit"])],
    dependencies: [
-      // CryptoKit is not available on Linux, so we need Swift Crypto
-      .package(url: "https://github.com/apple/swift-crypto.git", from: "3.11.0")
+      // CryptoKit is not available on Linux, so we need Swift Crypto.
+      // The wide range is safe because only `SHA256.hash(data:)` is used, which is the same in all of these versions.
+      .package(url: "https://github.com/apple/swift-crypto.git", "3.11.0"..<"6.0.0")
    ],
    targets: [
       .target(
