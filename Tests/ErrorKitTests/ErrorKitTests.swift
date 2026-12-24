@@ -256,5 +256,14 @@ enum ErrorKitTests {
       #endif
    }
 
+   enum GroupingID {
+      @Test
+      static func isSameOnAllPlatforms() {
+         // The first 6 characters of the SHA-256 hash of "PermissionError.restricted".
+         #expect(ErrorKit.groupingID(for: PermissionError.restricted(permission: "Camera")) == "76fb01")
+         #expect(ErrorKit.groupingID(for: PermissionError.restricted(permission: "Microphone")) == "76fb01")
+      }
+   }
+
    // TODO: add more tests for more specific errors such as CoreData, MapKit – and also nested errors!
 }
